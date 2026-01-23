@@ -15,7 +15,7 @@ public class SlotPersistenceMapper {
         if (entity == null) {
             return null;
         }
-        return new Slot(
+        return Slot.reconstruct(
                 entity.getId(),
                 entity.getDateHour(),
                 entity.getState()

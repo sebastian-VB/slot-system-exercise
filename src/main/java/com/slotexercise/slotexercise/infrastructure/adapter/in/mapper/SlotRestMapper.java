@@ -17,11 +17,7 @@ public class SlotRestMapper {
         if(request == null){
             return null;
         }
-        return new Slot(
-                null,
-                request.dateHour(),
-                SlotState.DISPONIBLE
-        );
+        return Slot.create(request.dateHour());
     }
 
     //convertir de dominio a DTO

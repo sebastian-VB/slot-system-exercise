@@ -13,8 +13,32 @@ public class Slot {
 
     public Slot(Long id, LocalDateTime dateHour, SlotState state) {
         this.id = id;
-        this.dateHour = verifyDate(dateHour); //no aceptar fechas pasadas
+        this.dateHour = dateHour;
         this.state = state;
+    }
+
+    /**
+     * Factory method para CREAR un nuevo Slot (CON validaciones)
+     * Usado por SlotRestMapper al recibir un SlotRequestDTO
+     */
+    public static Slot create(LocalDateTime dateHour){
+        verifyDate(dateHour);
+        return new Slot(null, dateHour, SlotState.DISPONIBLE);
+    }
+
+    /**
+     * Factory method para RECONSTRUIR un Slot existente (SIN validaciones)
+     * Usado por SlotPersistenceMapper al leer desde la base de datos
+     */
+    public static Slot reconstruct(Long id, LocalDateTime dateHour, SlotState state) {
+        return new Slot(id, dateHour, state);
+    }
+
+    // Validar fecha
+    public static void verifyDate(LocalDateTime time){
+        if(time.isBefore(LocalDateTime.now())){
+            throw new SlotInvalidException("No se puede crear un slot con fecha pasada");
+        }
     }
 
     //REGLA: no se puede reservar un slot padaso
@@ -33,15 +57,6 @@ public class Slot {
     //REGLA: liberar al slot al cancelar la reserva
     public void release(){
         this.state = SlotState.DISPONIBLE;
-    }
-
-    public LocalDateTime verifyDate(LocalDateTime time){
-
-        if(time.isBefore(LocalDateTime.now())){
-            throw new SlotInvalidException("No se puede crear un slot con fecha pasada");
-        }
-
-        return time;
     }
 
     public Long getId() {
