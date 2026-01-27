@@ -36,7 +36,6 @@ public class SlotPersistenceMapper {
 
     /**
      * Actualiza una entidad existente con los datos del dominio
-     * Útil para operaciones de actualización sin perder la referencia de JPA
      */
     public void updateEntity(Slot domain, SlotEntity entity) {
         if (domain == null || entity == null) {
